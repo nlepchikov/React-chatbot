@@ -29,7 +29,13 @@
             }
           ]
           
-          setChatMessages(newChatMessages);
+          setChatMessages([
+            ...chatMessages,{
+                message: inputText,
+                sender: 'user',
+                id: crypto.randomUUID()
+            }
+          ]);
 
            const response = Chatbot.getResponse(inputText);
 
