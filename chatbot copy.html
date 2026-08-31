@@ -13,56 +13,40 @@
     
     <script type="text/babel">
 
-      function ClearInput({inputCount, setInputCount})
-      {
-        function OnClickClear()
-        {
-            setInputCount(inputCount - inputCount);
+      function InputText(){
+        const [inputText,setInputText] = React.useState('');
+
+        function ExampleInputText(){
+          setInputText('Alice');
         }
 
-        return (
+        function ClearInputText(){
+          setInputText('');
+        }
+
+        function saveInputText(event){
+          setInputText(event.target.value);
+        }
+
+        return(
           <div>
-            <button onClick={OnClickClear}>Clear</button>
+            <input 
+            placeholder="Type a name here" 
+            size = "30"
+            onChange={saveInputText}
+            value={inputText}
+            />
+            <p>You typed: {inputText}</p>
+            <button onClick={ClearInputText}>Clear</button>
+            <button onClick={ExampleInputText}>Example</button>
           </div>
-         
         )
       }
 
-      function ClickInput({inputCount, setInputCount})
-      {
-       
-        
-        function OnClickInput()
-        {
-            setInputCount(inputCount + 1);
-        }
-        return (
-          <div>
-            {(inputCount !== 1 || inputCount > 1) &&
-              (
-              <button onClick={OnClickInput}>Clicked {inputCount} times</button>
-              )
-            }
-            {inputCount === 1 &&
-              (
-              <button onClick={OnClickInput}>Clicked {inputCount} time</button>
-              )
-            }
-          </div>
-         
-        )
-      }
-        
       function App()
       {
-        const [inputCount, setInputCount] = React.useState(0);
         return(
-          
-          <div> 
-            <ClickInput inputCount={inputCount} setInputCount={setInputCount} />
-            <ClickInput inputCount={inputCount} setInputCount={setInputCount} />
-            <ClearInput inputCount={inputCount} setInputCount={setInputCount} />
-          </div>
+          <InputText />
         )
       } 
 
