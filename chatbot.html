@@ -13,51 +13,65 @@
     
     <script type="text/babel">
       function ChatInput({setChatMessages, chatMessages}){
-        const [inputText, setInputText] = React.useState('');
+  const [inputText, setInputText] = React.useState('');
+  const [isLoading, setIsLoading] = React.useState(false);
 
-        function saveInputText(event){
-          setInputText(event.target.value);
-        }
+  function saveInputText(event){
+    setInputText(event.target.value);
+  }
 
-        function sendMessage(){
+  async function sendMessage(){
+    // Блокируем отправку, если уже идёт загрузка или сообщение пустое
+    if (isLoading || inputText === '') {
+      return;
+    }
 
-          const newChatMessages = [
-            ...chatMessages,{
-                message: inputText,
-                sender: 'user',
-                id: crypto.randomUUID()
-            }
-          ]
-          
-          setChatMessages(newChatMessages);
+    const newChatMessages = [
+      ...chatMessages,{
+          message: inputText,
+          sender: 'user',
+          id: crypto.randomUUID()
+      }
+    ]
+    
+    setChatMessages(newChatMessages);
+    setInputText('');
+    setIsLoading(true);
 
-           const response = Chatbot.getResponse(inputText);
+    const response = await Chatbot.getResponseAsync(inputText);
 
-           setChatMessages([
-            ...newChatMessages,{
-                message: response,
-                sender: 'robot',
-                id: crypto.randomUUID()
-            }
-          ]);
+    setChatMessages([
+      ...newChatMessages,{
+          message: response,
+          sender: 'robot',
+          id: crypto.randomUUID()
+      }
+    ]);
 
-          setInputText('');
-        }
-        return(
-          <>
-            <input 
-              placeholder="Send message to Chatbot" 
-              size="30" 
-              onChange={saveInputText}
-              value={inputText}
-            />
-            <button onClick={sendMessage}>Send</button>
-            </>
-          )
-        }
-        
-      
-        
+    setIsLoading(false);
+  }
+
+  return(
+    <>
+      <input 
+        placeholder="Send message to Chatbot" 
+        size="30" 
+        onChange={saveInputText}
+        value={inputText}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter') {
+            sendMessage();
+          }
+          if (event.key === 'Escape') {
+            setInputText('');
+          }
+        }}
+      />
+      <button onClick={sendMessage}>Send</button>
+      {isLoading && <div>Loading...</div>}
+    </>
+  )
+}               
       function ChatMessage(props){
         const message = props.message;
         const sender = props.sender
