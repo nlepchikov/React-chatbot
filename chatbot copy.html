@@ -12,28 +12,59 @@
     <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
     
     <script type="text/babel">
-      
 
-
-      function App(){
-        
-        function ClickInput(setCount,count){
-          const [setCount, count] = React.UseState('');
-
-          function saveInputClick(event){
-            setCount(event.target.value);
-          }
+      function ClearInput({inputCount, setInputCount})
+      {
+        function OnClickClear()
+        {
+            setInputCount(inputCount - inputCount);
         }
 
-        function sendClick(){
-          console.log("Clicked");
-        }
         return (
-          <>
-            <button onClick={sendClick}>Clicked 0 times</button>
-          </>
+          <div>
+            <button onClick={OnClickClear}>Clear</button>
+          </div>
+         
         )
       }
+
+      function ClickInput({inputCount, setInputCount})
+      {
+       
+        
+        function OnClickInput()
+        {
+            setInputCount(inputCount + 1);
+        }
+        return (
+          <div>
+            {(inputCount !== 1 || inputCount > 1) &&
+              (
+              <button onClick={OnClickInput}>Clicked {inputCount} times</button>
+              )
+            }
+            {inputCount === 1 &&
+              (
+              <button onClick={OnClickInput}>Clicked {inputCount} time</button>
+              )
+            }
+          </div>
+         
+        )
+      }
+        
+      function App()
+      {
+        const [inputCount, setInputCount] = React.useState(0);
+        return(
+          
+          <div> 
+            <ClickInput inputCount={inputCount} setInputCount={setInputCount} />
+            <ClickInput inputCount={inputCount} setInputCount={setInputCount} />
+            <ClearInput inputCount={inputCount} setInputCount={setInputCount} />
+          </div>
+        )
+      } 
 
       
       const container = document.querySelector('.js-container');
