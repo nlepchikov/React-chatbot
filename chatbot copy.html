@@ -2,69 +2,47 @@
 <html>
   <head>
     <title>Chatbot</title>
+    <style>
+      button {
+        background-color: rgb(25, 135, 84);
+        color: #fff;
+        border-radius: 10px;
+        width: 100px;
+        height: 70px;
+        border: 0px;
+      }
+    </style>
   </head>
   <body>
     <div class="js-container"></div>
 
-    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/rgit eact.js"></script>
     <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
     <script src="https://unpkg.com/supersimpledev/babel.js"></script>
     <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
-    
+  
     <script type="text/babel">
 
-      function ClearInput({inputCount, setInputCount})
-      {
-        function OnClickClear()
-        {
-            setInputCount(inputCount - inputCount);
-        }
+      function App(){
+        
+        function TextSaveButton(){
+          const [text , setText] = React.useState('ON');
+          return(
+            <button onClick={() => text === 'ON' 
+              ? setText('OFF')
+              : setText('ON')}
+              style={{backgroundColor : text === 'OFF' 
+              ? 'red'
+              : 'rgb(25, 135, 84)'}}>
+              {text}</button>
+          )
+        } 
 
         return (
-          <div>
-            <button onClick={OnClickClear}>Clear</button>
-          </div>
-         
-        )
-      }
-
-      function ClickInput({inputCount, setInputCount})
-      {
-       
+          <TextSaveButton />
+        ) 
         
-        function OnClickInput()
-        {
-            setInputCount(inputCount + 1);
-        }
-        return (
-          <div>
-            {(inputCount !== 1 || inputCount > 1) &&
-              (
-              <button onClick={OnClickInput}>Clicked {inputCount} times</button>
-              )
-            }
-            {inputCount === 1 &&
-              (
-              <button onClick={OnClickInput}>Clicked {inputCount} time</button>
-              )
-            }
-          </div>
-         
-        )
       }
-        
-      function App()
-      {
-        const [inputCount, setInputCount] = React.useState(0);
-        return(
-          
-          <div> 
-            <ClickInput inputCount={inputCount} setInputCount={setInputCount} />
-            <ClickInput inputCount={inputCount} setInputCount={setInputCount} />
-            <ClearInput inputCount={inputCount} setInputCount={setInputCount} />
-          </div>
-        )
-      } 
 
       
       const container = document.querySelector('.js-container');
